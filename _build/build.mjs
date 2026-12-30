@@ -4,7 +4,7 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {SITE,EMAIL,LINKEDIN,GITHUB,GH_USER,ART,CATS,CAT_ABBR,CAT_COLOR,P,FEAT,STEPS,NOTES,SHOTS,SKILLS,SHORT,TRILHA,ESTUDO,VAGAS} from './data.mjs';
+import {SITE,EMAIL,LINKEDIN,GITHUB,GH_USER,ART,CATS,CAT_ABBR,CAT_COLOR,P,FEAT,STEPS,NOTES,SHOTS,SKILLS,SHORT,TRILHA,ESTUDO,REFS} from './data.mjs';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -78,8 +78,8 @@ ${body(r)}
 <a href="mailto:${EMAIL}" aria-label="E-mail">${I.mail}</a>
 <a href="${r}cv/" aria-label="Currículo">${I.cv}</a>
 </div>
-<p class="cta">Quer conversar sobre uma iniciativa de IA, arquitetura .NET ou uma oportunidade? <a href="${r}contato/">Vamos conversar</a>.</p>
-<footer>© 2026 Júlio Caetité · juliotitedev.com.br</footer>
+<p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="${r}contato/">Vamos conversar</a>.</p>
+<footer>© <span id="ano">${new Date().getFullYear()}</span> Júlio Caetité · juliotitedev.com.br</footer>
 <script src="${r}assets/site.js"></script>
 </body>
 </html>
@@ -109,7 +109,7 @@ const postsTable=(list,r)=>`<table class="posts"><tbody>${list.map(n=>`<tr><td>$
 
 const shots=(list,r)=>`<div class="telas">${list.map(([f,alt,t,d])=>`<figure><a href="${r}assets/telas/${f}"><img src="${r}assets/telas/${f}" alt="${alt}" width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('')}</div>`;
 const NIVEL={P:'Produção',J:'Projeto próprio',L:'Laboratório'};
-const skillRow=([n,d,l,ps,v],r)=>`<li><div><b>${n}</b><span>${d}</span></div><span class="nv ${l}">${NIVEL[l]}</span><div class="onde">${ps.map(p=>`<a href="${r}projetos/${p}/">${SHORT[p]}</a>`).join(' · ')}</div>${v?`<div class="vg"><i style="width:${v/VAGAS*100}%"></i><small>${v} de ${VAGAS} vagas</small></div>`:''}</li>`;
+const skillRow=([n,d,l,ps,v],r)=>`<li><div><b>${n}</b><span>${d}</span></div><span class="nv ${l}">${NIVEL[l]}</span><div class="onde">${ps.map(p=>`<a href="${r}projetos/${p}/">${SHORT[p]}</a>`).join(' · ')}</div>${v?`<div class="ref"><i style="width:${v/REFS*100}%"></i><small>${v} de ${REFS} referências</small></div>`:''}</li>`;
 
 // ---------- conteúdo compartilhado ----------
 const STACK=[
@@ -157,7 +157,7 @@ body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito 
 
 <div class="sec"><h2>Habilidades com prova</h2><p>Cada habilidade aponta para o projeto onde foi usada e diz se já rodou em produção.</p>
 <ul class="skl">${['C# e .NET','Bancos relacionais','Testes automatizados','Assinatura digital ICP-Brasil','Agentes e tool calling','RAG e busca semântica'].map(n=>skillRow([...SKILLS.flatMap(g=>g[1]).find(s=>s[0]===n).slice(0,4),0],r)).join('')}</ul>
-<a class="more" href="${r}habilidades/">Ver todas as habilidades e o que as vagas pedem →</a></div>
+<a class="more" href="${r}habilidades/">Ver todas as habilidades e o que o mercado pede →</a></div>
 
 <div class="sec"><h2>Como eu entrego: do requisito ao deploy</h2>
 <p>Um sistema não fica bom só porque o código compila. Ele precisa de <b>requisitos claros, decisões documentadas, segurança desde a concepção, testes que provem o comportamento e operação em produção</b>. O ciclo que eu sigo tem ${STEPS.length} etapas: ${STEPS.map(s=>s.n.toLowerCase().replace('ci/cd','CI/CD')).join(' → ')}.</p>
@@ -231,18 +231,16 @@ P.forEach((p,idx)=>{
 
 // ===================== HABILIDADES =====================
 page({path:'habilidades/',active:'habilidades',og:'og/habilidades.png',title:'Habilidades | Júlio Caetité',
-desc:'Habilidades em .NET, IA generativa, dados, testes e segurança, cada uma ligada ao projeto onde foi usada e comparada com o que as vagas pedem.',
+desc:'Habilidades em .NET, IA generativa, dados, testes e segurança, cada uma ligada ao projeto onde foi usada e comparada com o que o mercado pede.',
 body:r=>`<div class="wrap">
 <h1 class="ptitle">Habilidades</h1>
 <p class="pdesc">O que eu sei fazer, onde usei e o que o mercado pede.</p>
-<p>Comparei ${VAGAS} vagas de back-end e de IA com o que já construí. A barra mostra quantas delas pedem cada habilidade.</p>
+<p>Comparei ${REFS} referências de mercado, entre back-end e IA, com o que já construí. A barra mostra quantas delas citam cada habilidade.</p>
 <ul class="leg"><li><span class="nv P">Produção</span> usado em sistema em operação no trabalho</li><li><span class="nv J">Projeto próprio</span> construído e testado em projeto meu ou freelance</li><li><span class="nv L">Laboratório</span> roda em teste local ou no CI, sem operação real</li></ul>
 ${SKILLS.map(([g,l])=>`<div class="sec"><h2>${g}</h2><ul class="skl">${l.map(s=>skillRow(s,r)).join('')}</ul></div>`).join('')}
-<div class="sec"><h2>Da lacuna à entrega</h2><p>Quando várias vagas pedem algo que eu ainda não mostrei, isso vira uma rodada do AiKit. A IA lê a vaga, compara com o que já existe e aponta a lacuna. Eu decido o que construir, reviso e publico.</p>
+<div class="sec"><h2>Da lacuna à entrega</h2><p>É assim que eu decido o que estudar e construir. Quando o mercado pede algo que eu ainda não pratiquei, isso vira uma rodada do AiKit: a IA compara a referência com o que já existe e aponta a lacuna; eu decido o que construir, reviso e publico.</p>
 <ul class="tl">${TRILHA.map(([d,t,x,v])=>`<li><span class="per">${fmt(d)} · ${v}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul></div>
 <div class="sec"><h2>Próximos estudos</h2><div class="chips">${ESTUDO.map(s=>`<span>${s}</span>`).join('')}</div></div>
-<div class="sec"><h2>Em busca de</h2><p>Times que constroem sistemas em <b>.NET</b> e querem levar <b>IA para produção</b> com avaliação, segurança e LGPD.</p>
-<div class="actions"><a class="btn" href="${r}contato/">INICIAR UMA CONVERSA</a><a class="btn o" href="${r}cv/">VER O CURRÍCULO</a></div></div>
 </div>`});
 
 // ===================== PROCESSO =====================
@@ -362,10 +360,10 @@ body:r=>`<div class="wrap">
 
 // ===================== CONTATO =====================
 page({path:'contato/',active:'contato',og:'og/home.png',title:'Contato | Júlio Caetité',
-desc:'Vamos conversar sobre arquitetura .NET, IA generativa, segurança de aplicações ou uma oportunidade.',
+desc:'Vamos conversar sobre arquitetura .NET, IA generativa ou segurança de aplicações.',
 body:r=>`<div class="wrap">
 <h1 class="ptitle">Contato</h1>
-<p class="lead" style="font-size:24px">Quer conversar sobre arquitetura .NET, IA generativa, segurança de aplicações ou uma oportunidade?</p>
+<p class="lead" style="font-size:24px">Quer conversar sobre arquitetura .NET, IA generativa ou segurança de aplicações?</p>
 <div class="ct">
 <div>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a> <button class="btn o" id="cp" data-v="${EMAIL}" style="min-height:40px;padding:4px 14px;margin-left:8px">Copiar</button></div>
 <div>LinkedIn: <a href="${LINKEDIN}">linkedin.com/in/julio-caetite-395601206</a></div>

@@ -36,9 +36,9 @@ export const SHOTS=[
 ['aikit-swagger.webp','Swagger do AiKit 0.22.0 com o contrato OpenAPI 3.1','Contrato gerado do código','OpenAPI 3.1 com erros padronizados. O CI acusa quando o contrato muda.']
 ];
 
-// ---------- habilidades: [nome, detalhe, nível, projetos, nº de vagas (de 10) que pedem] ----------
+// ---------- habilidades: [nome, detalhe, nível, projetos, nº de referências de mercado (de 10) que citam] ----------
 // Níveis: P = produção · J = projeto próprio · L = laboratório (roda em teste local ou no CI, sem operação real)
-export const VAGAS=10;
+export const REFS=10;
 export const SKILLS=[
 ['Back-end e dados',[
 ['C# e .NET','ASP.NET Core, Blazor, EF Core, Clean Architecture','P',['escalas-urgencia','vigilancia-acidentes','laudos-credenciados'],5],
@@ -57,7 +57,7 @@ export const SKILLS=[
 ['Containers','Docker e Compose, imagem testada no CI','J',['aikit'],5],
 ['Kubernetes','Helm e cluster kind no CI, com duas réplicas','L',['aikit'],4],
 ['Nuvem e infraestrutura como código','Terraform para AWS (SQS, SNS, IAM), validado no LocalStack','L',['aikit'],7]]],
-['O que eu trago além do que as vagas listam',[
+['Além do que o mercado pede',[
 ['Assinatura digital ICP-Brasil','PAdES válido no ITI e no Adobe','P',['escalas-urgencia'],0],
 ['Segurança de aplicações e LGPD','sessão, RBAC, 2FA, auditoria e mascaramento antes do modelo','P',['escalas-urgencia','vigilancia-acidentes','aikit'],0],
 ['Integrações em saúde','SOAP e REST com CNES, CFM e cadastro de cidadãos','P',['vigilancia-acidentes','laudos-credenciados','metas-producao'],0],
@@ -65,7 +65,7 @@ export const SKILLS=[
 ['Produto direto com cliente','requisitos, regras de negócio e entrega de MVP em Next.js','J',['crm-retencao'],0]]]
 ];
 export const SHORT={'aikit':'AiKit','escalas-urgencia':'Escalas de urgência','vigilancia-acidentes':'Vigilância de acidentes','laudos-credenciados':'Laudos','metas-producao':'Metas de produção','legado-cadastro-animais':'Cadastro de animais','diagnostico-legado':'Diagnóstico de legado','crm-retencao':'CRM de retenção'};
-// lacuna que apareceu nas vagas -> entrega
+// lacuna que apareceu nas referências de mercado -> entrega
 export const TRILHA=[
 ['2026-12-15','Kubernetes, Redis e filas','Helm e kind no CI, Redis entre réplicas e indexação com RabbitMQ','v0.13 e v0.14'],
 ['2026-12-16','Infraestrutura como código','Terraform com SQS e fluxos de agente com checkpoint','v0.15 e v0.16'],

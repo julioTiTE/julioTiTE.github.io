@@ -1,6 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 document.documentElement.classList.add('js');
+const ano=$('#ano');if(ano)ano.textContent=new Date().getFullYear();
 
 // Aberto direto do disco (file://): a pasta não abre o index.html sozinha, então os links apontam para ele
 if(location.protocol==='file:')$$('a[href]').forEach(a=>{
