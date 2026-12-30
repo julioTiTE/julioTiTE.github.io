@@ -188,3 +188,26 @@ footer{background:#1b1b1b;color:#d9d9d9;text-align:center;padding:22px 20px;font
  .tl li{padding-bottom:10px}.tl h3{font-size:15px}
  a{color:#000}
 }
+
+/* abertura 3D da home (assets/motor.js) */
+.intro{height:760vh;position:relative;background:#070b17;color:#eef2ff}
+.istick{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(120% 90% at 70% 45%,#101a3a 0%,#070b17 60%)}
+.istick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.iov{position:absolute;inset:0;pointer-events:none;padding:92px clamp(18px,5vw,64px) 30px;display:grid;grid-template-rows:auto 1fr auto}
+.ik{margin:0;color:#5ef2b4;font-weight:700;font-size:15px}
+.ih{margin:6px 0 0;font-size:clamp(28px,4.6vw,52px);line-height:1.08;font-weight:300;max-width:16ch}
+.ilow{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.istep{max-width:440px}
+.istep .n{color:#5ef2b4;font-weight:700;font-size:14px}
+.istep h2{font-size:clamp(26px,4vw,42px);font-weight:400;margin:2px 0 6px;line-height:1.1;color:#eef2ff}
+.istep p{margin:0;color:#97a3c4}
+.idots{display:flex;gap:6px;margin-top:16px}.idots i{width:26px;height:3px;border-radius:2px;background:#ffffff22}.idots i.on{background:#5b8cff}
+.iterm{font:400 14px/1.5 ui-monospace,Consolas,"JetBrains Mono",monospace;background:#0b1226cc;border:1px solid #23305a;border-radius:8px;padding:12px 14px;width:min(420px,42vw);color:#c9d4f5}
+.iterm .h{display:flex;gap:6px;margin-bottom:8px}.iterm .h i{width:10px;height:10px;border-radius:50%;background:#ee6b6b}.iterm .h i+i{background:#f3c46b}.iterm .h i+i+i{background:#5ef2b4}
+.iterm .ln{min-height:3em;white-space:pre-wrap;word-break:break-word}.iterm .ok{color:#5ef2b4}.iterm .cur{display:inline-block;width:8px;height:15px;background:#5b8cff;vertical-align:-2px;animation:icur 1s steps(1) infinite}
+@keyframes icur{50%{opacity:0}}
+.iskip{position:absolute;right:clamp(18px,5vw,64px);top:84px;pointer-events:auto;color:#97a3c4;font-size:14px;padding:10px 0}
+.iskip:hover{color:#fff}
+.intro.nogl{height:auto}.intro.nogl .istick{position:relative;height:auto;min-height:62vh}.intro.nogl canvas,.intro.nogl .iterm,.intro.nogl .idots{display:none}
+@media(max-width:720px){.intro{height:560vh}.iterm{display:none}.iskip{top:auto;bottom:12px}}
+@media(max-width:720px){.ih{font-size:24px;max-width:20ch}.iov{padding-top:80px}}

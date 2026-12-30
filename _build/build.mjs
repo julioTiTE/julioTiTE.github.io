@@ -120,8 +120,15 @@ const stackHtml=`<div class="stack">${STACK.map(([h,v])=>`<div><h3>${h}</h3><div
 // ===================== HOME =====================
 page({path:'',active:'sobre',title:'Júlio Caetité | Desenvolvedor Full Stack .NET e IA Generativa',
 desc:'Desenvolvedor Full Stack C#/.NET: do requisito ao deploy, arquitetura de software, IA generativa (RAG, agentes, avaliação de LLMs) e segurança em sistemas críticos de saúde pública.',
-head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>`,
-body:r=>`<div class="wrap hero">
+head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>\n<script src="./assets/motor.js" defer></script>`,
+body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito à produção">
+<div class="istick"><canvas id="ic" aria-hidden="true"></canvas>
+<div class="iov"><div><p class="ik">Do requisito à produção</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
+<div class="ilow"><div class="istep"><div class="n" id="isn">01 / 07</div><h2 id="ist">Requisito</h2><p id="isd">Toda entrega começa como uma ideia solta. O primeiro trabalho é dar forma a ela.</p><div class="idots" id="idots"></div></div>
+<div class="iterm" aria-hidden="true"><div class="h"><i></i><i></i><i></i></div><div class="ln" id="iln"></div></div></div></div>
+<a class="iskip" href="#sobre">Pular animação ↓</a>
+</div></section>
+<div class="wrap hero" id="sobre">
 <h1><b>Júlio</b> Caetité</h1>
 <p class="sub">Desenvolvedor Full Stack C#/.NET · Arquitetura de Software · IA Generativa · LLMs e Agentes · Segurança</p>
 <figure class="pfig"><img src="${r}foto.jpg" alt="Foto de Júlio Caetité" width="270" height="270"><figcaption>.NET · IA Generativa · RAG e Agentes · Avaliação de LLMs · AppSec · Sistemas críticos<br>Requisito ↔ Produção</figcaption></figure>
