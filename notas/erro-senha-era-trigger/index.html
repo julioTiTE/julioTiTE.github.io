@@ -20,14 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a64d6'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="../../assets/fontes/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6a54134">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('anima'))document.documentElement.dataset.anima=1}catch(e){}</script>
 </head>
 <body>
-<nav><div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<nav aria-label="Principal"><div class="wrap">
 <a class="brand" href="../../"><b>Júlio</b> Caetité</a>
 <div class="nr">
 <div class="links" id="links"><a href="../../">Sobre</a><a href="../../projetos/">Projetos</a><a href="../../habilidades/">Habilidades</a><a href="../../processo/">Processo</a><a href="../../notas/" class="on" aria-current="page">Notas</a><a href="../../cv/">CV</a><a href="../../contato/">Contato</a></div>
@@ -35,7 +34,7 @@
 <button class="ib" id="mb" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M3 7h22M3 14h22M3 21h22" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div>
 </div><div id="prog"></div></nav>
-<main>
+<main id="conteudo" tabindex="-1">
 <div class="wrap post"><a class="back" href="../../notas/">← Todas as notas</a>
 <h1>O erro dizia "senha atual não confere". A causa era um trigger.</h1><div class="meta">03 dez 2026 · 1 min de leitura<div class="ptags"><span>troubleshooting</span><span>causa raiz</span><span>sql server</span><span>legado</span></div></div>
 <article><p>Um sistema legado de cadastro de cidadãos estava sendo apresentado para validação quando o cadastro parou de salvar. A tela dizia: <b>"senha atual não confere"</b>. Ninguém estava trocando senha.</p>
@@ -68,6 +67,6 @@
 </div>
 <p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="../../contato/">Vamos conversar</a>.</p>
 <footer>© <span id="ano">2026</span> Júlio Caetité · juliotitedev.com.br</footer>
-<script src="../../assets/site.js"></script>
+<script src="../../assets/site.js?v=72b10a40"></script>
 </body>
 </html>

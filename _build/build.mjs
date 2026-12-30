@@ -1,9 +1,10 @@
 // Gera o site estático: node _build/build.mjs   (use --no-media para pular imagens de prévia e PDF)
-import {writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
 import {SITE,EMAIL,LINKEDIN,GITHUB,GH_USER,ART,CATS,CAT_ABBR,CAT_COLOR,P,FEAT,STEPS,NOTES,SHOTS,SKILLS,SHORT,TRILHA,ESTUDO,REFS} from './data.mjs';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
@@ -11,8 +12,10 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const strip=s=>String(s).replace(/<[^>]+>/g,'');
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const fmt=d=>{const[y,m,dd]=d.split('-');return `${dd} ${MES[+m-1]} ${y}`};
+// versão no endereço: o navegador não mistura página nova com estilo antigo em cache
+const V=f=>f+'?v='+createHash('sha1').update(readFileSync(join(ROOT,'assets',f))).digest('hex').slice(0,8);
 const read=html=>Math.max(1,Math.round(strip(html).split(/\s+/).length/200));
-const art=k=>`<div class="art"><svg viewBox="0 0 600 270" aria-hidden="true">${ART[k]||''}</svg></div>`;
+const art=k=>`<div class="art" style="view-transition-name:art-${k}"><svg viewBox="0 0 600 270" aria-hidden="true">${ART[k]||''}</svg></div>`;
 const byId=id=>P.find(p=>p.id===id);
 const notes=[...NOTES].sort((a,b)=>b.date.localeCompare(a.date));
 
@@ -54,22 +57,21 @@ ${date?`<meta property="article:published_time" content="${date}">\n`:''}<meta p
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a64d6'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="${r}assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r}assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>${head}
+<link rel="preload" href="${r}assets/fontes/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${r}assets/${V('site.css')}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('anima'))document.documentElement.dataset.anima=1}catch(e){}</script>${head}
 </head>
 <body>
-<nav><div class="wrap">
+<a class="skip" href="#${path?'conteudo':'sobre'}">Pular para o conteúdo</a>
+<nav aria-label="Principal"><div class="wrap">
 <a class="brand" href="${r}"><b>Júlio</b> Caetité</a>
 <div class="nr">
 <div class="links" id="links">${NAV.map(([k,l,h])=>`<a href="${r}${h}"${k===active?' class="on" aria-current="page"':''}>${l}</a>`).join('')}</div>
 <button class="ib" id="theme" aria-label="Alternar tema claro ou escuro">${I.moon}${I.sun}</button>
 <button class="ib" id="mb" aria-label="Abrir menu" aria-expanded="false">${I.menu}</button>
 </div>
-</div><div id="prog"></div></nav>
-<main>
+</div><div id="prog"></div></nav>${path?'':"<script>document.querySelector('nav').classList.add('over')</script>"}
+<main id="conteudo" tabindex="-1">
 ${body(r)}
 </main>
 <div class="soc">
@@ -80,7 +82,7 @@ ${body(r)}
 </div>
 <p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="${r}contato/">Vamos conversar</a>.</p>
 <footer>© <span id="ano">${new Date().getFullYear()}</span> Júlio Caetité · juliotitedev.com.br</footer>
-<script src="${r}assets/site.js"></script>
+<script src="${r}assets/${V('site.js')}"></script>
 </body>
 </html>
 `;
@@ -128,18 +130,21 @@ const PERSON={'@context':'https://schema.org','@type':'Person',name:'Júlio Caet
 // ===================== HOME =====================
 page({path:'',active:'sobre',title:'Júlio Caetité | Desenvolvedor Full Stack .NET e IA Generativa',
 desc:'Desenvolvedor Full Stack C#/.NET: do requisito ao deploy, arquitetura de software, IA generativa (RAG, agentes, avaliação de LLMs) e segurança em sistemas críticos de saúde pública.',
-head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>\n<script type="application/ld+json">${JSON.stringify(PERSON)}</script>\n<script src="./assets/motor.js" defer></script>`,
-body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito à produção">
+head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>\n<script type="application/ld+json">${JSON.stringify(PERSON)}</script>\n<script src="./assets/${V('motor.js')}" defer></script>`,
+body:r=>`<section class="intro" id="intro" aria-label="Abertura: do requisito à produção">
 <div class="istick"><canvas id="ic" aria-hidden="true"></canvas>
-<div class="iov"><div><p class="ik">Do requisito à produção</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
-<div class="ilow"><div class="istep"><div class="n" id="isn">01 / 07</div><h2 id="ist">Requisito</h2><p id="isd">Toda entrega começa como uma ideia solta. O primeiro trabalho é dar forma a ela.</p><div class="idots" id="idots"></div></div>
+<div class="iov"><div id="itit"><h1 class="inome"><b>Júlio</b> Caetité</h1><p class="icargo">Desenvolvedor Full Stack C#/.NET · Arquitetura e IA generativa</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
+<ol class="ilista">${['Requisito','Arquitetura','Testes','Segurança e LGPD','Assinatura digital','IA com humano no circuito','Em produção'].map(x=>`<li>${x}</li>`).join('')}</ol>
+<div class="ilow"><div class="istep"><div aria-hidden="true"><p class="n" id="isn">01 / 07</p><p class="ist" id="ist">Requisito</p><p id="isd">Toda entrega começa como uma ideia solta. O primeiro trabalho é dar forma a ela.</p></div><div class="idots" id="idots" role="group" aria-label="Cenas da abertura"></div></div>
 <div class="iterm" aria-hidden="true"><div class="h"><i></i><i></i><i></i></div><div class="ln" id="iln"></div></div></div></div>
 <a class="iskip" href="#sobre">Pular animação ↓</a>
+<button class="ianima" id="ianima" type="button" hidden></button>
 </div></section>
+<svg class="pulso" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M0 40H470q12 0 20-7t20 7h34l7 6 12-44 12 54 8-16h30q14 0 26-13t26 13H1200"/></svg>
 <div class="wrap hero" id="sobre">
-<h1><b>Júlio</b> Caetité</h1>
+<h2 class="nome"><b>Júlio</b> Caetité</h2>
 <p class="sub">Desenvolvedor Full Stack C#/.NET · Arquitetura de Software · IA Generativa · LLMs e Agentes · Segurança</p>
-<figure class="pfig"><img src="${r}foto.jpg" alt="Foto de Júlio Caetité" width="270" height="270"><figcaption>.NET · IA Generativa · RAG e Agentes · Avaliação de LLMs · AppSec · Sistemas críticos<br>Requisito ↔ Produção</figcaption></figure>
+<figure class="pfig"><img src="${r}assets/foto.webp" alt="Foto de Júlio Caetité" width="270" height="270" decoding="async"><figcaption>.NET · IA Generativa · RAG e Agentes · Avaliação de LLMs · AppSec · Sistemas críticos<br>Requisito ↔ Produção</figcaption></figure>
 <p class="lead">Eu transformo requisitos em sistemas que funcionam em produção, e levo IA generativa para eles com segurança, medição e governança.</p>
 <p>Atuo em todo o ciclo de vida de um sistema: do <b>levantamento de requisitos</b>, da <b>documentação</b> e do <b>planejamento</b> à <b>arquitetura</b>, à implementação, ao <b>code review</b>, aos testes, ao <b>deploy</b> e à sustentação em produção.</p>
 <p>Minha base técnica é <b>C#/.NET</b> (ASP.NET Core, Blazor Server, MVC, Razor Pages), com front-end em <b>Vue 3, React/Next.js e TypeScript</b> e bancos <b>PostgreSQL, SQL Server e Oracle</b>. Em IA, construo soluções com <b>LLMs, RAG, agentes, MCP e avaliação automatizada</b>, com foco em privacidade (LGPD), custo e confiabilidade.</p>
@@ -150,10 +155,6 @@ body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito 
 
 <div class="sec"><h2>Projetos selecionados</h2><ul class="pubs">${FEAT.map(id=>pubItem(byId(id),r)).join('')}</ul>
 <a class="more" href="${r}projetos/">Ver todos os ${P.length} projetos →</a></div>
-
-<div class="sec"><h2>Da arquitetura à produção</h2>
-<p>Minha experiência inclui <b>assinatura digital ICP-Brasil, autenticação e sessão, integrações SOAP e REST com sistemas nacionais (CNES, CFM, cadastro de cidadãos), modernização de sistemas legados, testes automatizados e sustentação em produção</b>.</p>
-<p>Uma parte central do meu trabalho é <b>diagnosticar a causa raiz</b>. Uma mensagem de erro genérica, um trigger que aponta para o schema errado ou uma chave de criptografia que não renova costumam esconder o problema real.</p></div>
 
 <div class="sec"><h2>Habilidades com prova</h2><p>Cada habilidade aponta para o projeto onde foi usada e diz se já rodou em produção.</p>
 <ul class="skl">${['C# e .NET','Bancos relacionais','Testes automatizados','Assinatura digital ICP-Brasil','Agentes e tool calling','RAG e busca semântica'].map(n=>skillRow([...SKILLS.flatMap(g=>g[1]).find(s=>s[0]===n).slice(0,4),0],r)).join('')}</ul>
@@ -176,23 +177,45 @@ body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito 
 ${shots(SHOTS.slice(0,2),r)}
 <p>Também uso IA como ferramenta de engenharia: para analisar código legado, investigar hipóteses e acelerar a implementação. <b>As decisões, a validação e a responsabilidade pelo que vai para produção continuam sendo minhas.</b></p></div>
 
-<div class="sec"><h2>Liderança técnica e colaboração</h2>
+<div class="sec"><h2>Da arquitetura à liderança técnica</h2>
+<p>Trabalho com <b>assinatura digital ICP-Brasil, autenticação e sessão, integrações SOAP e REST com sistemas nacionais (CNES, CFM, cadastro de cidadãos), modernização de legados, testes automatizados e sustentação em produção</b>. E com o que faz o time andar junto:</p>
 <div class="cols">
-<div><h3>Code review</h3>Revisão com checklist de regra de negócio, segurança, testes e legibilidade. Cada comentário traz sugestão e motivo.</div>
+<div><h3>Causa raiz</h3>Uma mensagem de erro genérica, um trigger que aponta para o schema errado ou uma chave que não renova costumam esconder o problema real.</div>
+<div><h3>Code review e "pronto"</h3>Revisão de regra de negócio, segurança, testes e legibilidade. Pronto é testado, revisado, documentado e com caminho de deploy.</div>
 <div><h3>Decisões registradas</h3>ADRs e trade-offs documentados, para que quem chega depois entenda por que o sistema é como é.</div>
-<div><h3>Definition of Done</h3>Pronto é testado, revisado, documentado e com caminho de deploy, e não só "compilou".</div>
 <div><h3>Ponte com o negócio</h3>Requisitos traduzidos em histórias e entregas incrementais, alinhadas com gestores e usuários.</div>
 <div><h3>Dívida técnica visível</h3>Modernização incremental (Strangler Fig) em vez de reescritas arriscadas, com prioridade negociada.</div>
 <div><h3>Conhecimento compartilhado</h3>Documentação, runbooks e apoio a colegas em diagnóstico, testes, segurança e uso responsável de IA.</div>
 </div>
 <div class="actions"><a class="btn" href="${r}contato/">DISCUTIR UM PROJETO</a></div></div>
 
-<div class="sec"><h2>Em números</h2>
-<div class="nums">${[['24% → 88%','acerto do assistente RAG do AiKit no cenário de teste'],['385','testes xUnit passando no AiKit, com evals de LLM no CI'],['57','testes E2E com Playwright num sistema em produção'],['~5 s → <200 ms','tempo de login após a migração da autenticação'],['1.164','unidades de saúde migradas para um sistema reconstruído'],['1.299 de 1.315','testes passando num sistema em produção; o resto era teste desatualizado']].map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div>
-
+</div>
+<section class="faixa"><div class="wrap"><h2>Em números</h2>
+<div class="nums">${[['24% → 88%','acerto do assistente RAG do AiKit no cenário de teste'],['385','testes xUnit passando no AiKit, com evals de LLM no CI'],['57','testes E2E com Playwright num sistema em produção'],['~5 s → <200 ms','tempo de login após a migração da autenticação'],['1.164','unidades de saúde migradas para um sistema reconstruído'],['1.299 de 1.315','testes passando num sistema em produção; o resto era teste desatualizado']].map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div></section>
+<div class="wrap">
 <div class="sec"><h2>Últimas notas</h2>${postsTable(notes.slice(0,3),r)}</div>
 
 </div>`});
+
+// ---------- diagramas dos estudos de caso (em pé, para o texto continuar legível no celular) ----------
+const dm=(id,vb,label,cap,x)=>`<figure class="diag"><svg class="dg" viewBox="${vb}" role="img" aria-label="${label}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${x}</svg><figcaption>${cap}</figcaption></figure>`;
+const dt=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}"${c?` class="${c}"`:''}>${t}</text>`;
+const cx=(x,y,w,h,c,l)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>${l.map((t,i)=>dt(x+w/2,y+h/2+5+(i-(l.length-1)/2)*18,t,i?'lb':'fo')).join('')}`;
+const COL=[46,148,254,358];
+const msg=(a,b,y,t,d)=>dt((COL[a]+COL[b])/2,y-8,t,'ms')+`<path class="ln${d?' tr':''}" d="M${COL[a]} ${y}H${COL[b]+(b>a?-2:2)}" marker-end="url(#ds)"/>`;
+const DIAG={
+'escalas-urgencia':{svg:dm('ds','0 0 400 470','Sequência da assinatura digital: o gestor pede, o sistema fala com a certificadora em OAuth e PAdES, guarda o PDF assinado e o validador do ITI baixa por link com código secreto','Quem fala com quem. O validador só baixa o PDF por link com código secreto.',
+COL.map((x,i)=>`<path class="ln tr" d="M${x} 44V458"/>`+cx(x-[44,42,48,40][i],10,[88,84,96,80][i],34,i==1?'ov':'bx',[['Gestor'],['Sistema'],['Certificadora'],['ITI']][i])).join('')
++msg(0,1,86,'Assinar escala')+msg(1,2,126,'OAuth: sessão de assinatura')+msg(2,1,166,'Titular identificado',1)
++cx(70,184,156,42,'bx',['PDF com rodapé','do signatário e QR Code'])+msg(1,2,262,'PAdES: start, apply, finish')+msg(2,1,302,'PDF assinado',1)
++cx(70,320,156,30,'ov',['Guardado no sistema'])+msg(3,1,392,'Link com código secreto')+msg(1,3,432,'PDF para validação',1))},
+'vigilancia-acidentes':{t:'Migração sem desligar tudo de uma vez',svg:dm('dv','0 0 400 440','Migração do sistema de acidentes: catálogos do SQL Server legado vão para o PostgreSQL com os identificadores originais; o sistema novo é construído em partes e a exportação oficial ficou pausada','Em roxo, o que é novo. Tracejado, o que ficou pausado de propósito até existir um layout oficial.',
+cx(20,12,170,56,'bx',['Sistema legado','.NET Framework, MVC 5'])+cx(20,116,170,44,'bx',['SQL Server'])+'<path class="ln" d="M105 68V114" marker-end="url(#dv)"/>'
++cx(210,12,170,56,'nv2',['Sistema novo','ASP.NET Core MVC'])+cx(210,116,170,44,'nv2',['PostgreSQL'])+'<path class="ln" d="M295 68V114" marker-end="url(#dv)"/>'
++'<path class="ln" d="M105 160V192H295V162" marker-end="url(#dv)"/>'+dt(200,212,'Catálogos com os IDs originais','fo')+dt(200,230,'1.164 unidades · 236 nós da árvore de morbidade','lb')
++[['Ficha de Notificação','5 etapas'],['Login e permissões','LDAP, papel × tela × ação'],['Cadastro de cidadãos','integração SOAP'],['Relatórios','6, em Excel e PDF']].map((l,i)=>cx(20+(i%2)*190,252+Math.floor(i/2)*64,170,54,'nv2',l)).join('')
++cx(20,384,360,44,'pz',['Exportação oficial','pausada: sem layout de referência']))}
+};
 
 // ===================== PROJETOS =====================
 page({path:'projetos/',active:'projetos',og:'og/projetos.png',title:'Projetos | Júlio Caetité',
@@ -214,7 +237,8 @@ P.forEach((p,idx)=>{
 <h3>Visão geral</h3><p>${p.over}</p>
 <h2>Arquitetura</h2>${flow(p.flow)}`;
   if(p.mods)h+=`<h3>Pacotes</h3>${dl(p.mods)}`;
-  if(p.flow2)h+=`<h3>${p.flow2.t}</h3>${flow(p.flow2.s)}`;
+  if(p.flow2)h+=`<h3>${p.flow2.t}</h3>${DIAG[p.id]&&!DIAG[p.id].t?DIAG[p.id].svg:''}${flow(p.flow2.s)}`;
+  if(DIAG[p.id]?.t)h+=`<h3>${DIAG[p.id].t}</h3>${DIAG[p.id].svg}`;
   if(p.flow3)h+=`<h3>${p.flow3.t}</h3>${flow(p.flow3.s)}`;
   if(p.shots)h+=`<h2>Telas</h2><p>Capturas do projeto de exemplo, com dados fictícios.</p>${shots(p.shots,r)}`;
   if(p.dec)h+=`<h2>Decisões e trade-offs</h2>${dl(p.dec)}`;

@@ -33,13 +33,10 @@ if(tb)tb.onclick=()=>{
 $$('[data-abs]').forEach(b=>{const el=document.getElementById(b.dataset.abs);if(!el)return;el.hidden=true;b.setAttribute('aria-expanded','false');
  b.onclick=()=>{el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}});
 
-// passos do processo
-const sbtn=$$('.steps button');
-if(sbtn.length){
- const show=i=>{sbtn.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));$$('.spanel').forEach((p,j)=>p.hidden=i!==j)};
- sbtn.forEach((b,i)=>b.onclick=()=>show(i));
- show(0);
-}
+// menu transparente enquanto está sobre a abertura escura da home
+const intro=$('#intro'),nav=$('nav');
+if(intro){const sobre=()=>nav.classList.toggle('over',intro.getBoundingClientRect().bottom>nav.offsetHeight);
+ addEventListener('scroll',sobre,{passive:true});addEventListener('resize',sobre);sobre()}
 
 // copiar e-mail
 const cp=$('#cp');

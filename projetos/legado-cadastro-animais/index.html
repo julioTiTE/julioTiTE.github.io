@@ -19,14 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a64d6'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="../../assets/fontes/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6a54134">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('anima'))document.documentElement.dataset.anima=1}catch(e){}</script>
 </head>
 <body>
-<nav><div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<nav aria-label="Principal"><div class="wrap">
 <a class="brand" href="../../"><b>Júlio</b> Caetité</a>
 <div class="nr">
 <div class="links" id="links"><a href="../../">Sobre</a><a href="../../projetos/" class="on" aria-current="page">Projetos</a><a href="../../habilidades/">Habilidades</a><a href="../../processo/">Processo</a><a href="../../notas/">Notas</a><a href="../../cv/">CV</a><a href="../../contato/">Contato</a></div>
@@ -34,8 +33,8 @@
 <button class="ib" id="mb" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M3 7h22M3 14h22M3 21h22" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div>
 </div><div id="prog"></div></nav>
-<main>
-<div class="wrap pd"><a class="back" href="../../projetos/">← Todos os projetos</a><h1>Internalização de um sistema legado de cadastro de animais</h1><p class="desc">Trazer um sistema legado em WebForms para a infraestrutura própria e reduzir a dependência do componente de login de um fornecedor externo, sem reescrever o sistema.</p><div class="tags"><span class="tag s">CONCLUÍDO</span><span class="tag k">ASP.NET WEBFORMS</span><span class="tag">LEGACY MODERNIZATION</span><span class="tag">AUTHENTICATION</span><span class="tag">SQL SERVER</span></div><div class="art"><svg viewBox="0 0 600 270" aria-hidden="true"><ellipse cx="140" cy="70" rx="80" ry="22" fill="#1e2647" stroke="#cfd5ee" stroke-width="7"/><path d="M60 70v130c0 12 36 22 80 22s80-10 80-22V70M60 135c0 12 36 22 80 22s80-10 80-22" fill="none" stroke="#cfd5ee" stroke-width="7"/><path d="M260 135h80" stroke="#6ec6ee" stroke-width="7"/><path d="M325 118l20 17-20 17" fill="none" stroke="#6ec6ee" stroke-width="7"/><rect x="370" y="50" width="190" height="170" rx="14" fill="#1e2647" stroke="#7fe0a6" stroke-width="7"/><circle cx="430" cy="125" r="26" fill="none" stroke="#f3c46b" stroke-width="8"/><path d="M456 125h70v26M500 125v20" fill="none" stroke="#f3c46b" stroke-width="8"/><rect x="400" y="180" width="130" height="9" rx="4.5" fill="#7c86b8"/></svg></div>
+<main id="conteudo" tabindex="-1">
+<div class="wrap pd"><a class="back" href="../../projetos/">← Todos os projetos</a><h1>Internalização de um sistema legado de cadastro de animais</h1><p class="desc">Trazer um sistema legado em WebForms para a infraestrutura própria e reduzir a dependência do componente de login de um fornecedor externo, sem reescrever o sistema.</p><div class="tags"><span class="tag s">CONCLUÍDO</span><span class="tag k">ASP.NET WEBFORMS</span><span class="tag">LEGACY MODERNIZATION</span><span class="tag">AUTHENTICATION</span><span class="tag">SQL SERVER</span></div><div class="art" style="view-transition-name:art-animais"><svg viewBox="0 0 600 270" aria-hidden="true"><ellipse cx="140" cy="70" rx="80" ry="22" fill="#1e2647" stroke="#cfd5ee" stroke-width="7"/><path d="M60 70v130c0 12 36 22 80 22s80-10 80-22V70M60 135c0 12 36 22 80 22s80-10 80-22" fill="none" stroke="#cfd5ee" stroke-width="7"/><path d="M260 135h80" stroke="#6ec6ee" stroke-width="7"/><path d="M325 118l20 17-20 17" fill="none" stroke="#6ec6ee" stroke-width="7"/><rect x="370" y="50" width="190" height="170" rx="14" fill="#1e2647" stroke="#7fe0a6" stroke-width="7"/><circle cx="430" cy="125" r="26" fill="none" stroke="#f3c46b" stroke-width="8"/><path d="M456 125h70v26M500 125v20" fill="none" stroke="#f3c46b" stroke-width="8"/><rect x="400" y="180" width="130" height="9" rx="4.5" fill="#7c86b8"/></svg></div>
 <h3>Detalhes do projeto</h3><ul class="facts"><li><b>Papel:</b> Desenvolvedor: recuperação do legado e migração da autenticação</li><li><b>Contexto:</b> Sistema de vigilância em saúde de uma rede pública</li><li><b>Período:</b> 2025</li><li><b>Stack:</b> C#, .NET Framework 4.8, ASP.NET WebForms, ADO.NET, SQL Server, Quartz.NET, ReportViewer</li></ul>
 <h3>Visão geral</h3><p>O sistema cuida do registro de animais e proprietários, vacinação, esterilização, carteirinha e estabelecimentos parceiros. Recuperei a operação recriando mais de 22 stored procedures e migrei a autenticação do serviço externo para o sistema interno, devolvendo o sistema ao ar sem reescrevê-lo.</p>
 <h2>Arquitetura</h2><div class="flow"><div>Apresentação<small>intranet, portal externo e web services</small></div><i aria-hidden="true">↓</i><div>Business<small>regras de negócio</small></div><i aria-hidden="true">↓</i><div>Dao / Repository<small>ADO.NET</small></div><i aria-hidden="true">↓</i><div>SQL Server</div><i aria-hidden="true">↓</i><div>Batch<small>Windows Service com Quartz.NET para jobs agendados</small></div></div><h2>Decisões e trade-offs</h2><ul class="dl"><li><b>Recuperar em vez de reescrever</b>Devolver a operação rápido, mantendo a arquitetura em camadas que já existia.</li><li><b>Login interno com FormsAuthentication</b>Fim da dependência do componente de login do fornecedor, com a unidade do usuário carregada na sessão.</li></ul><h2>Segurança e privacidade</h2><ul><li>Consultas SQL parametrizadas no login</li><li>Sessão limpa ao abrir a tela de login</li><li>Proteção contra open redirect no returnUrl</li><li>Senha removida do resultado antes de ir para a sessão</li></ul><div class="pn"><a href="../../projetos/metas-producao/"><small>← Anterior</small>Acompanhamento de metas de produção das unidades de saúde</a><a class="r" href="../../projetos/diagnostico-legado/"><small>Próximo →</small>Diagnóstico de causa raiz em um sistema legado de cadastro de cidadãos</a></div></div>
@@ -48,6 +47,6 @@
 </div>
 <p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="../../contato/">Vamos conversar</a>.</p>
 <footer>© <span id="ano">2026</span> Júlio Caetité · juliotitedev.com.br</footer>
-<script src="../../assets/site.js"></script>
+<script src="../../assets/site.js?v=72b10a40"></script>
 </body>
 </html>

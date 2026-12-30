@@ -19,36 +19,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a64d6'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="./assets/fontes/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css?v=f6a54134">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('anima'))document.documentElement.dataset.anima=1}catch(e){}</script>
 <script>(function(){var h=location.hash.slice(1),ids=["aikit","escalas-urgencia","vigilancia-acidentes","laudos-credenciados","metas-producao","legado-cadastro-animais","diagnostico-legado","crm-retencao","trilhas-aprendizado"],v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Júlio Caetité","url":"https://juliotitedev.com.br/","image":"https://juliotitedev.com.br/foto.jpg","jobTitle":"Desenvolvedor Full Stack C#/.NET","sameAs":["https://www.linkedin.com/in/julio-caetite-395601206","https://github.com/julioTiTE"],"knowsAbout":["C#",".NET","ASP.NET Core","PostgreSQL","IA generativa","RAG","Agentes de IA","Segurança de aplicações"]}</script>
-<script src="./assets/motor.js" defer></script>
+<script src="./assets/motor.js?v=d7518fc2" defer></script>
 </head>
 <body>
-<nav><div class="wrap">
+<a class="skip" href="#sobre">Pular para o conteúdo</a>
+<nav aria-label="Principal"><div class="wrap">
 <a class="brand" href="./"><b>Júlio</b> Caetité</a>
 <div class="nr">
 <div class="links" id="links"><a href="./" class="on" aria-current="page">Sobre</a><a href="./projetos/">Projetos</a><a href="./habilidades/">Habilidades</a><a href="./processo/">Processo</a><a href="./notas/">Notas</a><a href="./cv/">CV</a><a href="./contato/">Contato</a></div>
 <button class="ib" id="theme" aria-label="Alternar tema claro ou escuro"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 <button class="ib" id="mb" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M3 7h22M3 14h22M3 21h22" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div>
-</div><div id="prog"></div></nav>
-<main>
-<section class="intro" id="intro" aria-label="Animação: do requisito à produção">
+</div><div id="prog"></div></nav><script>document.querySelector('nav').classList.add('over')</script>
+<main id="conteudo" tabindex="-1">
+<section class="intro" id="intro" aria-label="Abertura: do requisito à produção">
 <div class="istick"><canvas id="ic" aria-hidden="true"></canvas>
-<div class="iov"><div><p class="ik">Do requisito à produção</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
-<div class="ilow"><div class="istep"><div class="n" id="isn">01 / 07</div><h2 id="ist">Requisito</h2><p id="isd">Toda entrega começa como uma ideia solta. O primeiro trabalho é dar forma a ela.</p><div class="idots" id="idots"></div></div>
+<div class="iov"><div id="itit"><h1 class="inome"><b>Júlio</b> Caetité</h1><p class="icargo">Desenvolvedor Full Stack C#/.NET · Arquitetura e IA generativa</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
+<ol class="ilista"><li>Requisito</li><li>Arquitetura</li><li>Testes</li><li>Segurança e LGPD</li><li>Assinatura digital</li><li>IA com humano no circuito</li><li>Em produção</li></ol>
+<div class="ilow"><div class="istep"><div aria-hidden="true"><p class="n" id="isn">01 / 07</p><p class="ist" id="ist">Requisito</p><p id="isd">Toda entrega começa como uma ideia solta. O primeiro trabalho é dar forma a ela.</p></div><div class="idots" id="idots" role="group" aria-label="Cenas da abertura"></div></div>
 <div class="iterm" aria-hidden="true"><div class="h"><i></i><i></i><i></i></div><div class="ln" id="iln"></div></div></div></div>
 <a class="iskip" href="#sobre">Pular animação ↓</a>
+<button class="ianima" id="ianima" type="button" hidden></button>
 </div></section>
+<svg class="pulso" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M0 40H470q12 0 20-7t20 7h34l7 6 12-44 12 54 8-16h30q14 0 26-13t26 13H1200"/></svg>
 <div class="wrap hero" id="sobre">
-<h1><b>Júlio</b> Caetité</h1>
+<h2 class="nome"><b>Júlio</b> Caetité</h2>
 <p class="sub">Desenvolvedor Full Stack C#/.NET · Arquitetura de Software · IA Generativa · LLMs e Agentes · Segurança</p>
-<figure class="pfig"><img src="./foto.jpg" alt="Foto de Júlio Caetité" width="270" height="270"><figcaption>.NET · IA Generativa · RAG e Agentes · Avaliação de LLMs · AppSec · Sistemas críticos<br>Requisito ↔ Produção</figcaption></figure>
+<figure class="pfig"><img src="./assets/foto.webp" alt="Foto de Júlio Caetité" width="270" height="270" decoding="async"><figcaption>.NET · IA Generativa · RAG e Agentes · Avaliação de LLMs · AppSec · Sistemas críticos<br>Requisito ↔ Produção</figcaption></figure>
 <p class="lead">Eu transformo requisitos em sistemas que funcionam em produção, e levo IA generativa para eles com segurança, medição e governança.</p>
 <p>Atuo em todo o ciclo de vida de um sistema: do <b>levantamento de requisitos</b>, da <b>documentação</b> e do <b>planejamento</b> à <b>arquitetura</b>, à implementação, ao <b>code review</b>, aos testes, ao <b>deploy</b> e à sustentação em produção.</p>
 <p>Minha base técnica é <b>C#/.NET</b> (ASP.NET Core, Blazor Server, MVC, Razor Pages), com front-end em <b>Vue 3, React/Next.js e TypeScript</b> e bancos <b>PostgreSQL, SQL Server e Oracle</b>. Em IA, construo soluções com <b>LLMs, RAG, agentes, MCP e avaliação automatizada</b>, com foco em privacidade (LGPD), custo e confiabilidade.</p>
@@ -85,10 +87,6 @@
 <div class="abs" id="abs-crm-retencao">O controle de vendas era feito por etiquetas no WhatsApp Business, sem visão de orçamentos abertos nem de clientes que pararam de comprar. A cliente tinha avaliado vários CRMs e nenhum tinha esse foco em alerta de ausência. Levantei os requisitos, defini as regras de prioridade e entreguei dashboard, clientes, produtos, orçamentos e pedidos, vendedores e relatórios.</div></div></li></ul>
 <a class="more" href="./projetos/">Ver todos os 9 projetos →</a></div>
 
-<div class="sec"><h2>Da arquitetura à produção</h2>
-<p>Minha experiência inclui <b>assinatura digital ICP-Brasil, autenticação e sessão, integrações SOAP e REST com sistemas nacionais (CNES, CFM, cadastro de cidadãos), modernização de sistemas legados, testes automatizados e sustentação em produção</b>.</p>
-<p>Uma parte central do meu trabalho é <b>diagnosticar a causa raiz</b>. Uma mensagem de erro genérica, um trigger que aponta para o schema errado ou uma chave de criptografia que não renova costumam esconder o problema real.</p></div>
-
 <div class="sec"><h2>Habilidades com prova</h2><p>Cada habilidade aponta para o projeto onde foi usada e diz se já rodou em produção.</p>
 <ul class="skl"><li><div><b>C# e .NET</b><span>ASP.NET Core, Blazor, EF Core, Clean Architecture</span></div><span class="nv P">Produção</span><div class="onde"><a href="./projetos/escalas-urgencia/">Escalas de urgência</a> · <a href="./projetos/vigilancia-acidentes/">Vigilância de acidentes</a> · <a href="./projetos/laudos-credenciados/">Laudos</a></div></li><li><div><b>Bancos relacionais</b><span>PostgreSQL, SQL Server e Oracle: modelagem, migração e procedures</span></div><span class="nv P">Produção</span><div class="onde"><a href="./projetos/vigilancia-acidentes/">Vigilância de acidentes</a> · <a href="./projetos/legado-cadastro-animais/">Cadastro de animais</a> · <a href="./projetos/metas-producao/">Metas de produção</a></div></li><li><div><b>Testes automatizados</b><span>xUnit, integração com banco real e E2E com Playwright</span></div><span class="nv P">Produção</span><div class="onde"><a href="./projetos/escalas-urgencia/">Escalas de urgência</a> · <a href="./projetos/aikit/">AiKit</a></div></li><li><div><b>Assinatura digital ICP-Brasil</b><span>PAdES válido no ITI e no Adobe</span></div><span class="nv P">Produção</span><div class="onde"><a href="./projetos/escalas-urgencia/">Escalas de urgência</a></div></li><li><div><b>Agentes e tool calling</b><span>roteador semântico, aprovação humana e proteção contra injeção de prompt</span></div><span class="nv J">Projeto próprio</span><div class="onde"><a href="./projetos/aikit/">AiKit</a></div></li><li><div><b>RAG e busca semântica</b><span>busca híbrida, pgvector, GraphRAG e citação da fonte</span></div><span class="nv J">Projeto próprio</span><div class="onde"><a href="./projetos/aikit/">AiKit</a></div></li></ul>
 <a class="more" href="./habilidades/">Ver todas as habilidades e o que o mercado pede →</a></div>
@@ -110,20 +108,22 @@
 <div class="telas"><figure><a href="./assets/telas/aikit-agente.webp"><img src="./assets/telas/aikit-agente.webp" alt="Agente do AiKit com uma proposta de agendamento e os botões Aprovar e Recusar" width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><b>A IA propõe, a pessoa aprova</b>O agente preparou o agendamento, mas nada muda até alguém clicar em Aprovar. A proposta vale 10 minutos e só uma vez.</figcaption></figure><figure><a href="./assets/telas/aikit-grafo.webp"><img src="./assets/telas/aikit-grafo.webp" alt="Tela do grafo listando telas, regras e mensagens de erro que dependem da coluna ficha.data_nascimento" width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><b>O que quebra se eu mudar esta coluna?</b>O grafo sai do SQL, do C# e das telas. Aqui, 14 itens dependem de uma única coluna.</figcaption></figure></div>
 <p>Também uso IA como ferramenta de engenharia: para analisar código legado, investigar hipóteses e acelerar a implementação. <b>As decisões, a validação e a responsabilidade pelo que vai para produção continuam sendo minhas.</b></p></div>
 
-<div class="sec"><h2>Liderança técnica e colaboração</h2>
+<div class="sec"><h2>Da arquitetura à liderança técnica</h2>
+<p>Trabalho com <b>assinatura digital ICP-Brasil, autenticação e sessão, integrações SOAP e REST com sistemas nacionais (CNES, CFM, cadastro de cidadãos), modernização de legados, testes automatizados e sustentação em produção</b>. E com o que faz o time andar junto:</p>
 <div class="cols">
-<div><h3>Code review</h3>Revisão com checklist de regra de negócio, segurança, testes e legibilidade. Cada comentário traz sugestão e motivo.</div>
+<div><h3>Causa raiz</h3>Uma mensagem de erro genérica, um trigger que aponta para o schema errado ou uma chave que não renova costumam esconder o problema real.</div>
+<div><h3>Code review e "pronto"</h3>Revisão de regra de negócio, segurança, testes e legibilidade. Pronto é testado, revisado, documentado e com caminho de deploy.</div>
 <div><h3>Decisões registradas</h3>ADRs e trade-offs documentados, para que quem chega depois entenda por que o sistema é como é.</div>
-<div><h3>Definition of Done</h3>Pronto é testado, revisado, documentado e com caminho de deploy, e não só "compilou".</div>
 <div><h3>Ponte com o negócio</h3>Requisitos traduzidos em histórias e entregas incrementais, alinhadas com gestores e usuários.</div>
 <div><h3>Dívida técnica visível</h3>Modernização incremental (Strangler Fig) em vez de reescritas arriscadas, com prioridade negociada.</div>
 <div><h3>Conhecimento compartilhado</h3>Documentação, runbooks e apoio a colegas em diagnóstico, testes, segurança e uso responsável de IA.</div>
 </div>
 <div class="actions"><a class="btn" href="./contato/">DISCUTIR UM PROJETO</a></div></div>
 
-<div class="sec"><h2>Em números</h2>
-<div class="nums"><div class="num"><b>24% → 88%</b><span>acerto do assistente RAG do AiKit no cenário de teste</span></div><div class="num"><b>385</b><span>testes xUnit passando no AiKit, com evals de LLM no CI</span></div><div class="num"><b>57</b><span>testes E2E com Playwright num sistema em produção</span></div><div class="num"><b>~5 s → <200 ms</b><span>tempo de login após a migração da autenticação</span></div><div class="num"><b>1.164</b><span>unidades de saúde migradas para um sistema reconstruído</span></div><div class="num"><b>1.299 de 1.315</b><span>testes passando num sistema em produção; o resto era teste desatualizado</span></div></div></div>
-
+</div>
+<section class="faixa"><div class="wrap"><h2>Em números</h2>
+<div class="nums"><div class="num"><b>24% → 88%</b><span>acerto do assistente RAG do AiKit no cenário de teste</span></div><div class="num"><b>385</b><span>testes xUnit passando no AiKit, com evals de LLM no CI</span></div><div class="num"><b>57</b><span>testes E2E com Playwright num sistema em produção</span></div><div class="num"><b>~5 s → <200 ms</b><span>tempo de login após a migração da autenticação</span></div><div class="num"><b>1.164</b><span>unidades de saúde migradas para um sistema reconstruído</span></div><div class="num"><b>1.299 de 1.315</b><span>testes passando num sistema em produção; o resto era teste desatualizado</span></div></div></div></section>
+<div class="wrap">
 <div class="sec"><h2>Últimas notas</h2><table class="posts"><tbody><tr><td>15 dez 2026</td><td><a href="./notas/rag-de-24-para-88/">De 24% para 88% de acerto: o que realmente melhorou o RAG do AiKit</a></td></tr><tr><td>09 dez 2026</td><td><a href="./notas/pades-ou-cades/">PAdES ou CAdES: por que um PDF assinado era aceito pelo ITI e rejeitado pelo Adobe</a></td></tr><tr><td>03 dez 2026</td><td><a href="./notas/erro-senha-era-trigger/">O erro dizia "senha atual não confere". A causa era um trigger.</a></td></tr></tbody></table></div>
 
 </div>
@@ -136,6 +136,6 @@
 </div>
 <p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="./contato/">Vamos conversar</a>.</p>
 <footer>© <span id="ano">2026</span> Júlio Caetité · juliotitedev.com.br</footer>
-<script src="./assets/site.js"></script>
+<script src="./assets/site.js?v=72b10a40"></script>
 </body>
 </html>
