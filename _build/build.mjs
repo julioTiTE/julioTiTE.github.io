@@ -4,7 +4,7 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {SITE,EMAIL,LINKEDIN,GITHUB,GH_USER,ART,CATS,CAT_ABBR,CAT_COLOR,P,FEAT,STEPS,NOTES} from './data.mjs';
+import {SITE,EMAIL,LINKEDIN,GITHUB,GH_USER,ART,CATS,CAT_ABBR,CAT_COLOR,P,FEAT,STEPS,NOTES,SHOTS,SKILLS,SHORT,TRILHA,ESTUDO,VAGAS} from './data.mjs';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -28,9 +28,9 @@ sun:'<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" str
 };
 
 // ---------- layout ----------
-const NAV=[['sobre','Sobre',''],['projetos','Projetos','projetos/'],['processo','Processo','processo/'],['notas','Notas','notas/'],['repositorios','Repositórios','repositorios/'],['cv','CV','cv/'],['contato','Contato','contato/']];
+const NAV=[['sobre','Sobre',''],['projetos','Projetos','projetos/'],['habilidades','Habilidades','habilidades/'],['processo','Processo','processo/'],['notas','Notas','notas/'],['cv','CV','cv/'],['contato','Contato','contato/']];
 const pages=[];
-function page({path,title,desc,og='og/home.png',active,body,type='website',head=''}){
+function page({path,title,desc,og='og/home.png',active,body,type='website',date='',head=''}){
  const depth=path.split('/').filter(Boolean).length;
  const r=depth?'../'.repeat(depth):'./';
  const html=`<!DOCTYPE html>
@@ -43,7 +43,7 @@ function page({path,title,desc,og='og/home.png',active,body,type='website',head=
 <meta name="author" content="Júlio Caetité">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="${type}">
-<meta property="og:locale" content="pt_BR">
+${date?`<meta property="article:published_time" content="${date}">\n`:''}<meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Júlio Caetité">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -53,7 +53,9 @@ function page({path,title,desc,og='og/home.png',active,body,type='website',head=
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a64d6'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="${r}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/site.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>${head}
@@ -105,22 +107,28 @@ const pubItem=(p,r)=>{
 };
 const postsTable=(list,r)=>`<table class="posts"><tbody>${list.map(n=>`<tr><td>${fmt(n.date)}</td><td><a href="${r}notas/${n.id}/">${n.title}</a></td></tr>`).join('')}</tbody></table>`;
 
+const shots=(list,r)=>`<div class="telas">${list.map(([f,alt,t,d])=>`<figure><a href="${r}assets/telas/${f}"><img src="${r}assets/telas/${f}" alt="${alt}" width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('')}</div>`;
+const NIVEL={P:'Produção',J:'Projeto próprio',L:'Laboratório'};
+const skillRow=([n,d,l,ps,v],r)=>`<li><div><b>${n}</b><span>${d}</span></div><span class="nv ${l}">${NIVEL[l]}</span><div class="onde">${ps.map(p=>`<a href="${r}projetos/${p}/">${SHORT[p]}</a>`).join(' · ')}</div>${v?`<div class="vg"><i style="width:${v/VAGAS*100}%"></i><small>${v} de ${VAGAS} vagas</small></div>`:''}</li>`;
+
 // ---------- conteúdo compartilhado ----------
 const STACK=[
-['Back-end','C#, .NET 8/9/10, ASP.NET Core, Web API, Blazor Server, MVC, Razor Pages, WebForms (legado), EF Core, ADO.NET, SignalR, Hangfire, Quartz.NET, Serilog, QuestPDF, Node.js, PHP'],
+['Back-end','C#, .NET 8/9/10, ASP.NET Core, Web API, Blazor Server, MVC, Razor Pages, WebForms (legado), EF Core, ADO.NET, SignalR, Hangfire, Quartz.NET, Serilog, QuestPDF, gRPC, RabbitMQ, Redis, Node.js, PHP'],
 ['Front-end','TypeScript, JavaScript, Vue 3, PrimeVue, React, Next.js, Tailwind CSS, Bootstrap, jQuery, HTML5, CSS3, Chart.js, Recharts'],
-['IA e LLMs','Microsoft.Extensions.AI, Ollama, APIs compatíveis com OpenAI, RAG, embeddings (bge-m3), pgvector (HNSW), BM25 + RRF, agentes, function calling, MCP, cache semântico, evals, OWASP LLM Top 10'],
+['IA e LLMs','Microsoft.Extensions.AI, Ollama, APIs compatíveis com OpenAI, RAG, embeddings (bge-m3), pgvector (HNSW), BM25 + RRF, agentes, function calling, MCP, GraphRAG, Neo4j, Python, LangGraph, Whisper, cache semântico, evals, LangFuse, OWASP LLM Top 10'],
 ['Dados','PostgreSQL, SQL Server, Oracle, MySQL, Prisma, modelagem relacional, stored procedures, triggers, otimização de consultas, migrações de dados'],
-['Arquitetura, DevOps e observabilidade','Clean Architecture, arquitetura em camadas, Strangler Fig, REST, SOAP/WCF, GitLab CI, GitHub Actions, Docker, IIS, Azure, OpenTelemetry, Jaeger, Prometheus, Grafana'],
+['Arquitetura, DevOps e observabilidade','Clean Architecture, arquitetura em camadas, Strangler Fig, REST, SOAP/WCF, GitLab CI, GitHub Actions, Docker, Kubernetes, Helm, Terraform, IIS, Azure, OpenTelemetry, Jaeger, Prometheus, Grafana'],
 ['Segurança','OAuth2, JWT, cookies HttpOnly, RBAC, LDAP/AD, 2FA, BCrypt, PBKDF2, ICP-Brasil (PAdES), OWASP Top 10, LGPD, CodeQL, Dependabot'],
 ['Processo e ferramentas','Jira, Scrum, Kanban, draw.io, UML, MER/DER, ADRs, Git, Postman, Swagger/OpenAPI, xUnit, Moq, Shouldly, Playwright, Claude, ChatGPT']
 ];
 const stackHtml=`<div class="stack">${STACK.map(([h,v])=>`<div><h3>${h}</h3><div class="chips">${v.split(', ').map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('')}</div>`;
 
+const PERSON={'@context':'https://schema.org','@type':'Person',name:'Júlio Caetité',url:SITE,image:SITE+'foto.jpg',jobTitle:'Desenvolvedor Full Stack C#/.NET',sameAs:[LINKEDIN,GITHUB],knowsAbout:['C#','.NET','ASP.NET Core','PostgreSQL','IA generativa','RAG','Agentes de IA','Segurança de aplicações']};
+
 // ===================== HOME =====================
 page({path:'',active:'sobre',title:'Júlio Caetité | Desenvolvedor Full Stack .NET e IA Generativa',
 desc:'Desenvolvedor Full Stack C#/.NET: do requisito ao deploy, arquitetura de software, IA generativa (RAG, agentes, avaliação de LLMs) e segurança em sistemas críticos de saúde pública.',
-head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>\n<script src="./assets/motor.js" defer></script>`,
+head:`\n<script>(function(){var h=location.hash.slice(1),ids=${JSON.stringify(P.map(p=>p.id))},v=['projetos','cv','contato'];var f=location.protocol==='file:'?'index.html':'';if(ids.indexOf(h)>=0)location.replace('projetos/'+h+'/'+f);else if(v.indexOf(h)>=0)location.replace(h+'/'+f)})()</script>\n<script type="application/ld+json">${JSON.stringify(PERSON)}</script>\n<script src="./assets/motor.js" defer></script>`,
 body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito à produção">
 <div class="istick"><canvas id="ic" aria-hidden="true"></canvas>
 <div class="iov"><div><p class="ik">Do requisito à produção</p><p class="ih">Como uma ideia vira um sistema que roda na saúde pública</p></div><div></div>
@@ -140,29 +148,19 @@ body:r=>`<section class="intro" id="intro" aria-label="Animação: do requisito 
 <div class="actions"><a class="btn" href="${r}projetos/">VER MEUS PROJETOS</a><a class="btn o" href="${r}contato/">INICIAR UMA CONVERSA</a></div>
 <div class="clear"></div>
 
+<div class="sec"><h2>Projetos selecionados</h2><ul class="pubs">${FEAT.map(id=>pubItem(byId(id),r)).join('')}</ul>
+<a class="more" href="${r}projetos/">Ver todos os ${P.length} projetos →</a></div>
+
 <div class="sec"><h2>Da arquitetura à produção</h2>
-<p>Trabalho na interseção entre <b>engenharia de software, segurança e IA aplicada</b>. Em sistemas públicos de saúde, um erro de autenticação, uma assinatura inválida ou uma integração que falha em silêncio afetam o serviço que chega ao cidadão.</p>
 <p>Minha experiência inclui <b>assinatura digital ICP-Brasil, autenticação e sessão, integrações SOAP e REST com sistemas nacionais (CNES, CFM, cadastro de cidadãos), modernização de sistemas legados, testes automatizados e sustentação em produção</b>.</p>
 <p>Uma parte central do meu trabalho é <b>diagnosticar a causa raiz</b>. Uma mensagem de erro genérica, um trigger que aponta para o schema errado ou uma chave de criptografia que não renova costumam esconder o problema real.</p></div>
 
-<div class="sec"><h2>Competências técnicas</h2><p>Meu trabalho técnico atual se concentra em:</p><ul>
-<li>Arquitetura em camadas e Clean Architecture em C#/.NET (ASP.NET Core, Web API, Blazor Server, MVC, Razor Pages)</li>
-<li>Front-end com Vue 3, React/Next.js, TypeScript, Razor e Blazor, com atenção a UX e acessibilidade</li>
-<li>IA generativa em .NET: Microsoft.Extensions.AI, Ollama e provedores compatíveis com OpenAI</li>
-<li>RAG de ponta a ponta: ingestão, chunking, embeddings, PostgreSQL/pgvector, busca híbrida, grounding e citação</li>
-<li>Agentes, function calling, roteamento semântico, MCP e human-in-the-loop</li>
-<li>Avaliação de LLMs (evals no CI), guardrails, mitigação de alucinação, cache semântico e observabilidade com OpenTelemetry</li>
-<li>Segurança de aplicações: autenticação por cookie/JWT, OAuth2, RBAC, 2FA, OWASP Top 10 e OWASP LLM Top 10</li>
-<li>Integrações SOAP e REST, assinatura digital PAdES (ICP-Brasil) e interoperabilidade em saúde</li>
-<li>Bancos de dados: PostgreSQL, SQL Server, MySQL e Oracle, com modelagem, migração de dados e otimização de consultas</li>
-<li>Testes unitários, de integração e E2E (xUnit, Moq, Shouldly, Playwright) e CI/CD no GitLab e no GitHub Actions</li>
-<li>Engenharia de requisitos, documentação técnica, modelagem (MER/DER, UML) e fluxogramas no draw.io</li>
-<li>Planejamento ágil com Jira (Scrum e Kanban), refinamento, estimativa e code review</li></ul></div>
+<div class="sec"><h2>Habilidades com prova</h2><p>Cada habilidade aponta para o projeto onde foi usada e diz se já rodou em produção.</p>
+<ul class="skl">${['C# e .NET','Bancos relacionais','Testes automatizados','Assinatura digital ICP-Brasil','Agentes e tool calling','RAG e busca semântica'].map(n=>skillRow([...SKILLS.flatMap(g=>g[1]).find(s=>s[0]===n).slice(0,4),0],r)).join('')}</ul>
+<a class="more" href="${r}habilidades/">Ver todas as habilidades e o que as vagas pedem →</a></div>
 
 <div class="sec"><h2>Como eu entrego: do requisito ao deploy</h2>
-<p>Um sistema não fica bom só porque o código compila. Ele precisa de <b>requisitos claros, decisões documentadas, segurança desde a concepção, testes que provem o comportamento e operação em produção</b>. Este é o ciclo que eu sigo:</p>
-<div class="steps" role="tablist" aria-label="Etapas do processo">${STEPS.map((s,i)=>`<button type="button" role="tab" id="st${i}" aria-controls="sp${i}"><b class="n">${i+1}</b>${s.n}</button>`).join('')}</div>
-${STEPS.map((s,i)=>`<div class="spanel" role="tabpanel" id="sp${i}" aria-labelledby="st${i}"><h3>${i+1}. ${s.n}</h3><p class="q">${s.s}</p><p>${s.d}</p><b>Artefatos</b><ul>${s.a.map(a=>`<li>${a}</li>`).join('')}</ul><div class="chips">${s.t.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')}
+<p>Um sistema não fica bom só porque o código compila. Ele precisa de <b>requisitos claros, decisões documentadas, segurança desde a concepção, testes que provem o comportamento e operação em produção</b>. O ciclo que eu sigo tem ${STEPS.length} etapas: ${STEPS.map(s=>s.n.toLowerCase().replace('ci/cd','CI/CD')).join(' → ')}.</p>
 <a class="more" href="${r}processo/">Ver o processo completo e exemplos de artefatos →</a></div>
 
 <div class="sec"><h2>IA aplicada com engenharia</h2>
@@ -175,6 +173,7 @@ ${STEPS.map((s,i)=>`<div class="spanel" role="tabpanel" id="sp${i}" aria-labelle
 <div><h3>Privacidade e LGPD</h3>Mascaramento de CPF, CNS e outros dados antes do modelo, auditoria sem conteúdo e telemetria sem dado pessoal.</div>
 <div><h3>Guardrails no código</h3>Regras críticas validadas em C#, não no prompt: a IA extrai, o código decide. Riscos mapeados pelo OWASP LLM Top 10.</div>
 </div>
+${shots(SHOTS.slice(0,2),r)}
 <p>Também uso IA como ferramenta de engenharia: para analisar código legado, investigar hipóteses e acelerar a implementação. <b>As decisões, a validação e a responsabilidade pelo que vai para produção continuam sendo minhas.</b></p></div>
 
 <div class="sec"><h2>Liderança técnica e colaboração</h2>
@@ -189,22 +188,10 @@ ${STEPS.map((s,i)=>`<div class="spanel" role="tabpanel" id="sp${i}" aria-labelle
 <div class="actions"><a class="btn" href="${r}contato/">DISCUTIR UM PROJETO</a></div></div>
 
 <div class="sec"><h2>Em números</h2>
-<div class="nums">${[['24% → 88%','acerto do assistente RAG do AiKit no cenário de teste'],['115','testes xUnit no AiKit, com evals de LLM no CI'],['57','testes E2E com Playwright num sistema em produção'],['~5 s → <200 ms','tempo de login após a migração da autenticação'],['1.164','unidades de saúde migradas para um sistema reconstruído'],[String(P.length),'estudos de caso documentados neste portfólio']].map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div>
-
-<div class="sec"><h2>Stack por domínio</h2>${stackHtml}</div>
-
-<div class="sec"><h2>Perfis e projetos abertos</h2><ul class="netl">
-<li><a href="${GITHUB}">GitHub</a></li>
-<li><a href="${LINKEDIN}">LinkedIn</a></li>
-<li><a href="https://github.com/julioTiTE/aikit">AiKit: código-fonte e releases</a></li>
-<li><a href="${r}notas/">Notas técnicas</a></li>
-<li><a href="${r}cv/">Currículo (também em PDF)</a></li>
-<li><a href="${r}processo/">Como eu trabalho</a></li></ul></div>
+<div class="nums">${[['24% → 88%','acerto do assistente RAG do AiKit no cenário de teste'],['385','testes xUnit passando no AiKit, com evals de LLM no CI'],['57','testes E2E com Playwright num sistema em produção'],['~5 s → <200 ms','tempo de login após a migração da autenticação'],['1.164','unidades de saúde migradas para um sistema reconstruído'],['1.299 de 1.315','testes passando num sistema em produção; o resto era teste desatualizado']].map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div>
 
 <div class="sec"><h2>Últimas notas</h2>${postsTable(notes.slice(0,3),r)}</div>
 
-<div class="sec"><h2>Projetos selecionados</h2><ul class="pubs">${FEAT.map(id=>pubItem(byId(id),r)).join('')}</ul>
-<a class="more" href="${r}projetos/">Ver todos os ${P.length} projetos →</a></div>
 </div>`});
 
 // ===================== PROJETOS =====================
@@ -215,6 +202,7 @@ body:r=>`<div class="wrap">
 <p class="pdesc">Estudos de caso em arquitetura .NET, IA generativa e sistemas críticos de saúde pública. Cada página mostra o problema, o meu papel, as decisões de arquitetura, os desafios e os resultados que posso medir.</p>
 <ul class="toc">${CATS.map((c,i)=>`<li><a href="#c${i}">${c}</a></li>`).join('')}</ul>
 ${CATS.map((c,i)=>`<h2 class="cat" id="c${i}">${c}</h2>${P.filter(p=>p.cat===i).map(p=>card(p,r)).join('')}`).join('')}
+<a class="more" href="${r}repositorios/">Ver os repositórios públicos no GitHub →</a>
 </div>`});
 
 P.forEach((p,idx)=>{
@@ -228,6 +216,7 @@ P.forEach((p,idx)=>{
   if(p.mods)h+=`<h3>Pacotes</h3>${dl(p.mods)}`;
   if(p.flow2)h+=`<h3>${p.flow2.t}</h3>${flow(p.flow2.s)}`;
   if(p.flow3)h+=`<h3>${p.flow3.t}</h3>${flow(p.flow3.s)}`;
+  if(p.shots)h+=`<h2>Telas</h2><p>Capturas do projeto de exemplo, com dados fictícios.</p>${shots(p.shots,r)}`;
   if(p.dec)h+=`<h2>Decisões e trade-offs</h2>${dl(p.dec)}`;
   if(p.prob)h+=`<h2>Desafios resolvidos</h2>${dl(p.prob)}`;
   if(p.sec)h+=`<h2>Segurança e privacidade</h2><ul>${p.sec.map(s=>`<li>${s}</li>`).join('')}</ul>`;
@@ -239,6 +228,22 @@ P.forEach((p,idx)=>{
   return h;
  }});
 });
+
+// ===================== HABILIDADES =====================
+page({path:'habilidades/',active:'habilidades',og:'og/habilidades.png',title:'Habilidades | Júlio Caetité',
+desc:'Habilidades em .NET, IA generativa, dados, testes e segurança, cada uma ligada ao projeto onde foi usada e comparada com o que as vagas pedem.',
+body:r=>`<div class="wrap">
+<h1 class="ptitle">Habilidades</h1>
+<p class="pdesc">O que eu sei fazer, onde usei e o que o mercado pede.</p>
+<p>Comparei ${VAGAS} vagas de back-end e de IA com o que já construí. A barra mostra quantas delas pedem cada habilidade.</p>
+<ul class="leg"><li><span class="nv P">Produção</span> usado em sistema em operação no trabalho</li><li><span class="nv J">Projeto próprio</span> construído e testado em projeto meu ou freelance</li><li><span class="nv L">Laboratório</span> roda em teste local ou no CI, sem operação real</li></ul>
+${SKILLS.map(([g,l])=>`<div class="sec"><h2>${g}</h2><ul class="skl">${l.map(s=>skillRow(s,r)).join('')}</ul></div>`).join('')}
+<div class="sec"><h2>Da lacuna à entrega</h2><p>Quando várias vagas pedem algo que eu ainda não mostrei, isso vira uma rodada do AiKit. A IA lê a vaga, compara com o que já existe e aponta a lacuna. Eu decido o que construir, reviso e publico.</p>
+<ul class="tl">${TRILHA.map(([d,t,x,v])=>`<li><span class="per">${fmt(d)} · ${v}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul></div>
+<div class="sec"><h2>Próximos estudos</h2><div class="chips">${ESTUDO.map(s=>`<span>${s}</span>`).join('')}</div></div>
+<div class="sec"><h2>Em busca de</h2><p>Times que constroem sistemas em <b>.NET</b> e querem levar <b>IA para produção</b> com avaliação, segurança e LGPD.</p>
+<div class="actions"><a class="btn" href="${r}contato/">INICIAR UMA CONVERSA</a><a class="btn o" href="${r}cv/">VER O CURRÍCULO</a></div></div>
+</div>`});
 
 // ===================== PROCESSO =====================
 const actor=(x,y,l)=>`<circle class="ln" cx="${x}" cy="${y}" r="10"/><path class="ln" d="M${x} ${y+10}v34M${x-16} ${y+22}h32M${x} ${y+44}l-13 24M${x} ${y+44}l13 24"/><text x="${x}" y="${y+88}" text-anchor="middle">${l}</text>`;
@@ -314,14 +319,14 @@ body:r=>`<div class="wrap">
 <ul class="plist">${notes.map(n=>`<li><h3><a href="${r}notas/${n.id}/">${n.title}</a></h3><p>${n.desc}</p><small style="color:var(--mut)">${read(n.body)} min de leitura · ${fmt(n.date)}</small><div class="ptags">${n.tags.map(t=>`<span>${t}</span>`).join('')}</div></li>`).join('')}</ul>
 </div>`});
 
-notes.forEach(n=>page({path:`notas/${n.id}/`,active:'notas',og:`og/nota-${n.id}.png`,type:'article',title:`${n.title} | Júlio Caetité`,desc:n.desc,
+notes.forEach(n=>page({path:`notas/${n.id}/`,date:n.date,active:'notas',og:`og/nota-${n.id}.png`,type:'article',title:`${n.title} | Júlio Caetité`,desc:n.desc,
 body:r=>`<div class="wrap post"><a class="back" href="${r}notas/">← Todas as notas</a>
 <h1>${n.title}</h1><div class="meta">${fmt(n.date)} · ${read(n.body)} min de leitura<div class="ptags">${n.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>
 <article>${n.body.replaceAll('{r}',r)}</article>
 <p class="note">Quer discutir esse tema? <a href="${r}contato/">Vamos conversar</a> ou me encontre no <a href="${LINKEDIN}">LinkedIn</a>.</p></div>`}));
 
 // ===================== REPOSITÓRIOS =====================
-page({path:'repositorios/',active:'repositorios',og:'og/repositorios.png',title:'Repositórios | Júlio Caetité',
+page({path:'repositorios/',active:'projetos',og:'og/repositorios.png',title:'Repositórios | Júlio Caetité',
 desc:'Código aberto: AiKit, kit de IA generativa para ASP.NET Core, e outros repositórios públicos no GitHub.',
 body:r=>`<div class="wrap">
 <h1 class="ptitle">Repositórios</h1>
@@ -381,7 +386,10 @@ const TMP=join(tmpdir(),'portfolio-og');mkdirSync(TMP,{recursive:true});mkdirSyn
 const OGCSS=`*{box-sizing:border-box}body{margin:0;width:1200px;height:627px;overflow:hidden;background:#1e2647 radial-gradient(#ffffff1c 1.4px,transparent 1.5px) 0 0/26px 26px;font-family:Roboto,sans-serif;color:#fff;position:relative}
 .lab{font:700 20px Roboto;letter-spacing:.12em;color:#7aaaff;text-transform:uppercase}.ft{position:absolute;left:64px;bottom:44px;font:400 22px Roboto;color:#cfd5ee}.ft b{font-weight:700;color:#fff}
 .bar{position:absolute;left:0;top:0;bottom:0;width:12px;background:#1a64d6}`;
+// --so=nome1,nome2 gera só essas imagens (e o PDF, se incluir cv)
+const SO=(process.argv.find(a=>a.startsWith('--so='))||'').slice(5).split(',').filter(Boolean);
 const shot=(name,inner)=>{
+ if(SO.length&&!SO.includes(name))return;
  const f=join(TMP,name+'.html');
  writeFileSync(f,`<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"><style>${OGCSS}</style></head><body><div class="bar"></div>${inner}</body></html>`);
  execFileSync(CHROME,['--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1200,627','--virtual-time-budget=5000',`--screenshot=${join(ROOT,'og',name+'.png')}`,pathToFileURL(f).href],{stdio:'ignore'});
@@ -391,6 +399,7 @@ const textCard=(label,title,sub)=>`<div style="padding:70px 80px 0 64px"><div cl
 const photo=pathToFileURL(join(ROOT,'foto.jpg')).href;
 shot('home',`<div style="display:flex;align-items:center;gap:56px;padding:0 64px;height:540px"><img src="${photo}" style="width:330px;height:330px;object-fit:cover;border-radius:6px;box-shadow:0 10px 30px #0006"><div><div style="font:300 82px/1 Roboto"><b style="font-weight:700">Júlio</b> Caetité</div><div style="font:400 30px/1.35 Roboto;color:#cfd5ee;margin:24px 0 26px">Desenvolvedor Full Stack C#/.NET<br>Arquitetura · IA Generativa · LLMs e Agentes</div><div class="lab" style="font-size:18px;letter-spacing:.08em">Do requisito ao deploy · RAG · Evals · AppSec</div></div></div>${foot}`);
 shot('projetos',textCard('Portfólio','Estudos de caso em arquitetura .NET, IA generativa e saúde pública',`${P.length} projetos com problema, arquitetura, decisões, desafios e resultados`));
+shot('habilidades',textCard('Habilidades','O que eu sei fazer, onde usei e o que o mercado pede','C#/.NET · IA generativa · dados · testes · segurança'));
 shot('processo',textCard('Como eu trabalho','Do requisito ao deploy','Requisitos, documentação, modelagem, Jira, implementação, code review, testes, CI/CD e operação'));
 shot('notas',textCard('Notas técnicas','IA aplicada, arquitetura .NET e problemas reais de produção',notes.map(n=>'· '+n.title).slice(0,2).join('<br>')));
 shot('repositorios',textCard('Código aberto','AiKit e outros repositórios','Kit open source de IA generativa para ASP.NET Core: RAG, agentes, MCP, LGPD e evals no CI'));
@@ -398,6 +407,6 @@ shot('cv',textCard('Currículo','Desenvolvedor Full Stack C#/.NET com IA generat
 P.forEach(p=>shot(p.id,`<div style="display:flex;height:540px;align-items:center;padding-left:64px;gap:24px"><div style="width:560px"><div class="lab">Estudo de caso</div><div style="font:500 ${p.title.length>80?38:44}px/1.2 Roboto;margin:18px 0 22px">${p.title}</div><div style="display:flex;flex-wrap:wrap;gap:10px">${[p.status,...p.tags.slice(0,3)].filter(Boolean).map((t,i)=>`<span style="font:700 15px/1 Roboto;padding:9px 12px;border-radius:3px;background:${i?'#34507f':'#2e7d32'}">${t}</span>`).join('')}</div></div><svg viewBox="0 0 600 270" style="width:580px">${ART[p.art]}</svg></div>${foot}`));
 notes.forEach(n=>shot('nota-'+n.id,textCard('Nota técnica',n.title,n.desc)));
 // PDF do currículo
-execFileSync(CHROME,['--headless=new','--disable-gpu','--no-pdf-header-footer','--virtual-time-budget=5000',`--print-to-pdf=${join(ROOT,'cv','julio-caetite-cv.pdf')}`,pathToFileURL(join(ROOT,'cv','index.html')).href],{stdio:'ignore'});
+if(!SO.length||SO.includes('cv'))execFileSync(CHROME,['--headless=new','--disable-gpu','--no-pdf-header-footer','--virtual-time-budget=5000',`--print-to-pdf=${join(ROOT,'cv','julio-caetite-cv.pdf')}`,pathToFileURL(join(ROOT,'cv','index.html')).href],{stdio:'ignore'});
 rmSync(TMP,{recursive:true,force:true});
 console.log('imagens de prévia e PDF gerados');
