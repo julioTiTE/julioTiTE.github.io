@@ -18,7 +18,7 @@ if(mb)mb.onclick=()=>{const o=links.classList.toggle('open');mb.setAttribute('ar
 // barra de progresso de leitura
 const prog=$('#prog');
 const onScroll=()=>{const d=document.documentElement,m=d.scrollHeight-d.clientHeight;if(prog)prog.style.width=(m>0?d.scrollTop/m*100:0)+'%'};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('scroll',onScroll,{passive:true});   // sem medir ao abrir: a barra já começa vazia e medir travaria a página
 
 // tema claro/escuro
 const tb=$('#theme');
@@ -36,7 +36,7 @@ $$('[data-abs]').forEach(b=>{const el=document.getElementById(b.dataset.abs);if(
 // menu transparente enquanto está sobre a abertura escura da home
 const intro=$('#intro'),nav=$('nav');
 if(intro){const sobre=()=>nav.classList.toggle('over',intro.getBoundingClientRect().bottom>nav.offsetHeight);
- addEventListener('scroll',sobre,{passive:true});addEventListener('resize',sobre);sobre()}
+ addEventListener('scroll',sobre,{passive:true});addEventListener('resize',sobre)}   // o menu já nasce transparente no HTML
 
 // copiar e-mail
 const cp=$('#cp');

@@ -20,7 +20,7 @@ var calma=matchMedia('(prefers-reduced-motion: reduce)').matches,quer=document.d
 if(calma&&gl){bt.hidden=false;bt.textContent=quer?'Deixar parada':'▶ Ver animação';bt.onclick=function(){try{quer?localStorage.removeItem('anima'):localStorage.setItem('anima','1')}catch(e){}history.scrollRestoration='manual';scrollTo(0,0);location.reload()}}
 if(!gl||calma&&!quer){parada();return}
 var base=document.currentScript.src.replace(/motor\.js.*$/,'');
-function load(){var s=document.createElement('script');s.src=base+'three.min.js';s.onload=start;s.onerror=parada;document.head.appendChild(s)}
+function load(){var s=document.createElement('script');s.src=base+'three.min.js';s.onload=function(){setTimeout(start,0)};s.onerror=parada;document.head.appendChild(s)}
 (window.requestIdleCallback||function(f){setTimeout(f,200)})(load);
 function start(){
 

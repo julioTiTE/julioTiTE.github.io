@@ -82,7 +82,7 @@ ${body(r)}
 </div>
 <p class="cta">Quer conversar sobre IA aplicada, arquitetura .NET ou algum projeto daqui? <a href="${r}contato/">Vamos conversar</a>.</p>
 <footer>© <span id="ano">${new Date().getFullYear()}</span> Júlio Caetité · juliotitedev.com.br</footer>
-<script src="${r}assets/${V('site.js')}"></script>
+<script src="${r}assets/${V('site.js')}" defer></script>
 </body>
 </html>
 `;
@@ -224,7 +224,7 @@ body:r=>`<div class="wrap">
 <h1 class="ptitle">Projetos</h1>
 <p class="pdesc">Estudos de caso em arquitetura .NET, IA generativa e sistemas críticos de saúde pública. Cada página mostra o problema, o meu papel, as decisões de arquitetura, os desafios e os resultados que posso medir.</p>
 <ul class="toc">${CATS.map((c,i)=>`<li><a href="#c${i}">${c}</a></li>`).join('')}</ul>
-${CATS.map((c,i)=>`<h2 class="cat" id="c${i}">${c}</h2>${P.filter(p=>p.cat===i).map(p=>card(p,r)).join('')}`).join('')}
+${CATS.map((c,i)=>`<h2 class="cat" id="c${i}">${c}</h2><div class="cards">${P.filter(p=>p.cat===i).map(p=>card(p,r)).join('')}</div>`).join('')}
 <a class="more" href="${r}repositorios/">Ver os repositórios públicos no GitHub →</a>
 </div>`});
 
@@ -233,8 +233,8 @@ P.forEach((p,idx)=>{
  page({path:`projetos/${p.id}/`,active:'projetos',og:`og/${p.id}.png`,type:'article',title:`${p.title} | Júlio Caetité`,desc:p.desc,
  body:r=>{
   let h=`<div class="wrap pd"><a class="back" href="${r}projetos/">← Todos os projetos</a><h1>${p.title}</h1><p class="desc">${p.desc}</p>${tags(p)}${art(p.art)}
-<h3>Detalhes do projeto</h3><ul class="facts">${p.det.map(d=>`<li><b>${d[0]}:</b> ${d[1]}</li>`).join('')}</ul>
-<h3>Visão geral</h3><p>${p.over}</p>
+<h2 class="h3">Detalhes do projeto</h2><ul class="facts">${p.det.map(d=>`<li><b>${d[0]}:</b> ${d[1]}</li>`).join('')}</ul>
+<h2 class="h3">Visão geral</h2><p>${p.over}</p>
 <h2>Arquitetura</h2>${flow(p.flow)}`;
   if(p.mods)h+=`<h3>Pacotes</h3>${dl(p.mods)}`;
   if(p.flow2)h+=`<h3>${p.flow2.t}</h3>${DIAG[p.id]&&!DIAG[p.id].t?DIAG[p.id].svg:''}${flow(p.flow2.s)}`;
@@ -418,8 +418,12 @@ const shot=(name,inner)=>{
 };
 const foot=`<div class="ft"><b>Júlio</b> Caetité · juliotitedev.com.br</div>`;
 const textCard=(label,title,sub)=>`<div style="padding:70px 80px 0 64px"><div class="lab">${label}</div><div style="font:500 56px/1.15 Roboto;margin:22px 0 22px;max-width:1060px">${title}</div><div style="font:300 28px/1.4 Roboto;color:#cfd5ee;max-width:1000px">${sub}</div></div>${foot}`;
-const photo=pathToFileURL(join(ROOT,'foto.jpg')).href;
-shot('home',`<div style="display:flex;align-items:center;gap:56px;padding:0 64px;height:540px"><img src="${photo}" style="width:330px;height:330px;object-fit:cover;border-radius:6px;box-shadow:0 10px 30px #0006"><div><div style="font:300 82px/1 Roboto"><b style="font-weight:700">Júlio</b> Caetité</div><div style="font:400 30px/1.35 Roboto;color:#cfd5ee;margin:24px 0 26px">Desenvolvedor Full Stack C#/.NET<br>Arquitetura · IA Generativa · LLMs e Agentes</div><div class="lab" style="font-size:18px;letter-spacing:.08em">Do requisito ao deploy · RAG · Evals · AppSec</div></div></div>${foot}`);
+// escudo de partículas da abertura, com sorteio fixo: a imagem sai igual a cada geração
+const escudo=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const along=(p,u)=>{const d=p.slice(1).map((q,i)=>Math.hypot(q[0]-p[i][0],q[1]-p[i][1]));let t=u*d.reduce((a,b)=>a+b);for(let i=0;i<d.length;i++){if(t<=d[i]){const k=t/d[i];return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}t-=d[i]}return p.at(-1)};
+ const S=[[-1.9,1.9],[0,2.25],[1.9,1.9],[1.9,.4],[1.6,-.6],[1,-1.5],[0,-2.3],[-1,-1.5],[-1.6,-.6],[-1.9,.4],[-1.9,1.9]],K=[[-.8,.05],[-.15,-.65],[1,.75]];
+ return Array.from({length:1500},(_,i)=>{const ok=i%4===0,q=along(ok?K:S,rnd()),k=ok?1:1-rnd()*.12;return`<circle cx="${(250+(q[0]*k+(rnd()-.5)*.07)*108).toFixed(1)}" cy="${(262-(q[1]*k+(rnd()-.5)*.07)*108).toFixed(1)}" r="${(1.5+rnd()*1.3).toFixed(1)}" fill="${ok?'#5ef2b4':i%3?'#6ec6ee':'#8a6bf0'}"/>`}).join('')})();
+shot('home',`<style>body{background:#0d1230}</style><svg viewBox="0 0 500 530" style="position:absolute;right:44px;top:48px;width:500px;height:530px">${escudo}</svg><div style="position:relative;padding:128px 0 0 64px;width:680px"><div style="font:300 84px/1 Roboto"><b style="font-weight:700">Júlio</b> Caetité</div><div style="font:500 27px/1.35 Roboto;color:#5ef2b4;margin:24px 0 30px">Desenvolvedor Full Stack C#/.NET<br>Arquitetura e IA generativa</div><div style="font:300 34px/1.3 Roboto;color:#cfd8ff;max-width:560px">Como uma ideia vira um sistema que roda na saúde pública</div></div>${foot}`);
 shot('projetos',textCard('Portfólio','Estudos de caso em arquitetura .NET, IA generativa e saúde pública',`${P.length} projetos com problema, arquitetura, decisões, desafios e resultados`));
 shot('habilidades',textCard('Habilidades','O que eu sei fazer, onde usei e o que o mercado pede','C#/.NET · IA generativa · dados · testes · segurança'));
 shot('processo',textCard('Como eu trabalho','Do requisito ao deploy','Requisitos, documentação, modelagem, Jira, implementação, code review, testes, CI/CD e operação'));
